@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast My Search History 🔥 — Let Us Judge Your Life Choices</title>
+  <meta name="description" content="Drop your recent searches and let our local sarcastic pattern engine expose your personality, anxieties, and 3 AM life choices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows (kept subtle) -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-purple"></div>
+    <div class="glow glow-orange"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#roast-zone" class="brand" id="brandLogo">
+        <span class="brand-icon" aria-hidden="true">🔥</span>
+        <span class="brand-text">RoastMyHistory</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#roast-zone" class="nav-link">Roast Zone</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <button type="button" class="btn btn-sm btn-ghost nav-demo-btn" id="navSampleBtn">
+          Try Sample
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav hidden" id="mobileNav">
+      <a href="#roast-zone" class="mobile-nav-link">Roast Zone</a>
+      <a href="#categories" class="mobile-nav-link">Categories</a>
+      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+      <button type="button" class="btn btn-sm btn-secondary mobile-demo-btn" id="mobileSampleBtn">
+        🎲 Load Random Sample
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO & INPUT VIEW ==================== -->
+    <section id="roast-zone" class="hero-section">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            100% Local Rule Engine • Zero Browser Snooping
+          </div>
+          <h1 class="hero-title">Your Search History Exposes You.</h1>
+          <p class="hero-subtitle">Drop your recent searches. Let us judge your life choices.</p>
+        </div>
+
+        <!-- Search Input Card -->
+        <div class="input-card" id="inputCard">
+          <form id="searchForm" class="search-form" novalidate>
+            <label for="searchInput" class="sr-only">Enter a recent Google search query</label>
+            <div class="search-input-group">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder='e.g. "how to become rich overnight" or "does she like me?"'
+                maxlength="120"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-secondary add-btn" id="addSearchBtn">
+                + Add
+              </button>
+            </div>
+          </form>
+
+          <!-- Validation Error Box -->
+          <div id="inputError" class="input-error hidden" role="alert" aria-live="polite"></div>
+
+          <!-- Controls & Counter Row -->
+          <div class="input-toolbar">
+            <div class="query-counter">
+              <span id="queryCountText">0 / 10 searches added</span>
+              <span class="counter-hint">Press Enter to add</span>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-sm btn-ghost" id="sampleBtn">
+                🎲 Try Sample Searches
+              </button>
+              <button type="button" class="btn btn-sm btn-danger-ghost" id="clearAllBtn" disabled>
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <!-- Added Searches List -->
+          <div class="search-list-wrapper">
+            <ul id="searchList" class="search-list" aria-label="Entered search queries"></ul>
+            <div id="emptyState" class="empty-state">
+              <p class="empty-state-title">No confessions yet 👀</p>
+              <p class="empty-state-desc">
+                Add 1 to 10 things you've recently Googled — or click <strong>Try Sample Searches</strong> to see the chaos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="roast-cta-wrap">
+            <button type="button" class="btn btn-primary btn-roast" id="roastBtn">
+              <span class="btn-roast-label">ROAST ME 🔥</span>
+            </button>
+            <p class="privacy-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              We don't access your browser history. You choose what to share.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOADING ANIMATION VIEW ==================== -->
+    <section id="loadingSection" class="loading-section hidden" aria-live="polite">
+      <div class="container">
+        <div class="loading-card">
+          <div class="flame-spinner" aria-hidden="true">
+            <div class="spinner-ring"></div>
+            <span class="spinner-emoji">🔥</span>
+          </div>
+          <h2 class="loading-title">Judging Your Search History...</h2>
+          <p class="loading-status" id="loadingStatus">Scanning for questionable 3 AM decisions...</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="loadingProgress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS DASHBOARD VIEW ==================== -->
+    <section id="resultsSection" class="results-section hidden" aria-live="polite">
+      <div class="container">
+        <div class="results-top-bar">
+          <div>
+            <span class="results-eyebrow">Official Search Diagnosis</span>
+            <h2 class="results-heading">Your Roast Report 🔥</h2>
+          </div>
+          <div class="results-top-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="topRoastAgainBtn">🔄 Roast Again</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="topShareBtn">📤 Share My Roast</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="topStartOverBtn">✍️ Start Over</button>
+          </div>
+        </div>
+
+        <!-- Bento Overview: Score + Personality + Top Category -->
+        <div class="dashboard-bento">
+          <!-- Score Card -->
+          <article class="result-card score-card">
+            <h3 class="card-label">Overall Roast Score</h3>
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 140 140" aria-hidden="true">
+                <defs>
+                  <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#a855f7" />
+                    <stop offset="100%" stop-color="#f97316" />
+                  </linearGradient>
+                </defs>
+                <circle class="score-ring-bg" cx="70" cy="70" r="58" />
+                <circle class="score-ring-progress" id="scoreRingProgress" cx="70" cy="70" r="58" />
+              </svg>
+              <div class="score-number-overlay">
+                <span class="score-value" id="scoreValue">0</span>
+                <span class="score-max">/100</span>
+              </div>
+            </div>
+            <div class="score-severity-badge" id="scoreSeverity">Calculating damage...</div>
+          </article>
+
+          <!-- Personality & Category Card -->
+          <article class="result-card profile-card">
+            <div class="profile-block">
+              <span class="card-label">Your Search Personality</span>
+              <h3 class="personality-title" id="personalityTitle">—</h3>
+              <p class="personality-desc" id="personalityDesc">—</p>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-block">
+              <span class="card-label">Top Search Category</span>
+              <div class="top-category-row">
+                <span class="top-category-badge" id="topCategoryBadge">—</span>
+                <span class="top-category-note" id="topCategoryNote">—</span>
+              </div>
+              <div class="category-breakdown" id="categoryBreakdown"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Personalized Roasts -->
+        <div class="roasts-header">
+          <h3 class="section-subheading">Personalized Roasts</h3>
+          <span class="roasts-hint">Generated from your exact queries</span>
+        </div>
+        <div class="roast-cards-grid" id="roastCardsContainer"></div>
+
+        <!-- Final Verdict -->
+        <article class="result-card verdict-card">
+          <div class="verdict-badge">⚖️ Final Verdict</div>
+          <p class="verdict-text" id="verdictText">—</p>
+        </article>
+
+        <!-- Bottom Action Buttons -->
+        <div class="results-footer-actions">
+          <button type="button" class="btn btn-secondary" id="roastAgainBtn">
+            🔄 Roast Again
+          </button>
+          <button type="button" class="btn btn-primary" id="shareRoastBtn">
+            📤 Share My Roast
+          </button>
+          <button type="button" class="btn btn-ghost" id="startOverBtn">
+            ✍️ Start Over
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATEGORIES SHOWCASE ==================== -->
+    <section id="categories" class="info-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">8 Roast Archetypes</span>
+          <h2 class="section-title">Which Search Persona Are You?</h2>
+          <p class="section-desc">
+            Click any category below to drop one of its classic searches straight into your list.
+          </p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Populated cleanly via JS or static cards? Let's keep clean static markup for SEO/no-flash, wired up in JS! -->
+          <button type="button" class="category-tile" data-sample="Does she like me or is she just being nice?">
+            <span class="category-emoji">❤️</span>
+            <h3 class="category-name">Relationship Detective</h3>
+            <p class="category-blurb">Reading 47 meanings into a single "k" text.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="Why did I say you too to the waiter?">
+            <span class="category-emoji">🧠</span>
+            <h3 class="category-name">Overthinker Pro Max</h3>
+            <p class="category-blurb">Replaying awkward moments from 2018 at 2:43 AM.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="Why does my left eyelid twitch WebMD">
+            <span class="category-emoji">🏥</span>
+            <h3 class="category-name">Health Anxiety Champion</h3>
+            <p class="category-blurb">One mild sneeze away from writing a will.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="How to survive until payday with $12">
+            <span class="category-emoji">💸</span>
+            <h3 class="category-name">Broke But Dreaming</h3>
+            <p class="category-blurb">Checking bank balance like it's a horror movie.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="How to become rich overnight">
+            <span class="category-emoji">💰</span>
+            <h3 class="category-name">Future Billionaire Loading</h3>
+            <p class="category-blurb">Zero capital, 100% passive-income delusion.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="How to study a whole semester in 4 hours">
+            <span class="category-emoji">😴</span>
+            <h3 class="category-name">Certified Procrastinator</h3>
+            <p class="category-blurb">Putting the "deadline" in dead.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="Do penguins have knees?">
+            <span class="category-emoji">🤡</span>
+            <h3 class="category-name">Random Search Legend</h3>
+            <p class="category-blurb">Unfiltered curiosity with zero survival instincts.</p>
+          </button>
+          <button type="button" class="category-tile" data-sample="How to exit vim without restarting laptop">
+            <span class="category-emoji">💻</span>
+            <h3 class="category-name">Tech Genius Wannabe</h3>
+            <p class="category-blurb">One StackOverflow copy-paste away from production panic.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section id="how-it-works" class="info-section info-section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Transparent &amp; Private</span>
+          <h2 class="section-title">How the Roast Engine Works</h2>
+          <p class="section-desc">
+            No shady permissions, no server uploads, and no fake AI buzzwords. Just sharp JavaScript rules.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3 class="step-title">Drop Your Searches</h3>
+            <p class="step-text">
+              Manually enter up to 10 recent queries you're brave enough to confess — or load a random sample pack.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3 class="step-title">Local Pattern Analysis</h3>
+            <p class="step-text">
+              Our client-side JavaScript rule engine scans keywords, desperation signals, and category patterns right in your browser.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3 class="step-title">Get Roasted &amp; Share</h3>
+            <p class="step-text">
+              Receive your Roast Score, Search Personality, personalized burns, and export a crisp PNG card to share with friends.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span aria-hidden="true">🔥</span> <strong>Roast My Search History</strong>
+      </div>
+      <p class="footer-disclaimer">
+        Disclaimer: All roasts, scores, and personalities are generated locally by a rule-based JavaScript engine purely for entertainment. Don't take life or medical advice from a comedy app.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== SHARE MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="shareModalTitle" class="modal-title">Share Your Roast Card 🔥</h3>
+        <button type="button" class="modal-close-btn" id="closeShareModalBtn" aria-label="Close share modal">
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="canvas-preview-wrap">
+          <canvas id="roastCardCanvas" width="1080" height="1260" aria-label="Generated roast result card preview"></canvas>
+        </div>
+
+        <div class="share-actions-grid">
+          <button type="button" class="btn btn-primary" id="nativeShareBtn">
+            📲 Share via Device
+          </button>
+          <button type="button" class="btn btn-secondary" id="copyRoastBtn">
+            📋 Copy Roast Text
+          </button>
+          <button type="button" class="btn btn-ghost" id="downloadPngBtn">
+            🖼️ Download PNG Card
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
